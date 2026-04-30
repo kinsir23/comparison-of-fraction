@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>數學筆記 ‧ 第13章 分數的比較、擴分和約分</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fff8ec;
+    --bg2: #ffeec8;
+    --ink: #2b2440;
+    --muted: #6b6480;
+    --primary: #ff6b9d;
+    --primary-dark: #e94c87;
+    --secondary: #4ecdc4;
+    --secondary-dark: #2fb3aa;
+    --accent: #ffd166;
+    --accent-dark: #f5a623;
+    --good: #06d6a0;
+    --bad: #ef476f;
+    --purple: #9b6bff;
+    --card: #ffffff;
+    --shadow: 0 6px 0 rgba(43,36,64,.08), 0 12px 32px rgba(43,36,64,.10);
+    --shadow-soft: 0 4px 18px rgba(43,36,64,.08);
+    --r-lg: 22px;
+    --r-md: 14px;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(1100px 600px at 10% -10%, #ffd9e8 0%, transparent 60%),
+      radial-gradient(900px 500px at 110% 10%, #cdf5f1 0%, transparent 55%),
+      radial-gradient(800px 600px at 50% 110%, #fff1c2 0%, transparent 55%),
+      var(--bg);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Top bar */
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    backdrop-filter: blur(10px);
+    background: rgba(255,248,236,.85);
+    border-bottom: 2px dashed rgba(43,36,64,.12);
+  }
+  .topbar-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 22px;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 10px;
+    font-weight: 900; font-size: 18px;
+  }
+  .brand-badge {
+    width: 36px; height: 36px; border-radius: 12px;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    display: grid; place-items: center; color: #fff;
+    box-shadow: var(--shadow);
+    font-family: "Fredoka", sans-serif; font-weight: 700;
+  }
+  nav.toc { display: flex; gap: 8px; flex-wrap: wrap; }
+  nav.toc a {
+    text-decoration: none; color: var(--ink);
+    background: #fff; border: 2px solid rgba(43,36,64,.08);
+    padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600;
+    transition: all .2s ease;
+  }
+  nav.toc a:hover { transform: translateY(-2px); border-color: var(--primary); color: var(--primary-dark); }
+
+  /* Hero */
+  .hero {
+    max-width: 1100px; margin: 24px auto 8px; padding: 28px 22px 8px;
+    text-align: center; position: relative;
+  }
+  .eyebrow {
+    display: inline-block; font-family: "Fredoka", sans-serif;
+    background: var(--accent); color: #5a3b00; padding: 6px 14px;
+    border-radius: 999px; font-weight: 600; letter-spacing: .5px;
+    box-shadow: var(--shadow-soft);
+  }
+  .hero h1 {
+    font-size: clamp(28px, 4.6vw, 46px);
+    margin: 14px 0 6px; line-height: 1.2;
+  }
+  .hero h1 .pink { color: var(--primary-dark); }
+  .hero h1 .teal { color: var(--secondary-dark); }
+  .hero h1 .amber { color: var(--accent-dark); }
+  .hero p.lead {
+    color: var(--muted); max-width: 720px; margin: 6px auto 0; font-size: 17px;
+  }
+  .author-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #fff; border: 2px solid rgba(43,36,64,.10);
+    padding: 6px 14px 6px 6px; border-radius: 999px;
+    margin-top: 16px; font-size: 14px; font-weight: 600;
+    box-shadow: var(--shadow-soft);
+  }
+  .author-avatar {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--accent-dark));
+    color: #fff; display: grid; place-items: center;
+    font-family: "Fredoka", sans-serif; font-weight: 700;
+  }
+
+  /* Floating doodles */
+  .doodle {
+    position: absolute; opacity: .9; pointer-events: none;
+    font-size: 32px;
+  }
+  .d1 { top: 12px; left: 6%; transform: rotate(-12deg); }
+  .d2 { top: 40px; right: 8%; transform: rotate(15deg); }
+  .d3 { bottom: -10px; left: 14%; transform: rotate(8deg); }
+
+  /* Container */
+  main { max-width: 1100px; margin: 0 auto; padding: 8px 22px 80px; }
+
+  /* Section card */
+  section.chapter {
+    background: var(--card);
+    border-radius: var(--r-lg);
+    padding: 28px;
+    margin: 22px 0;
+    box-shadow: var(--shadow);
+    border: 2px solid rgba(43,36,64,.05);
+    position: relative;
+    overflow: hidden;
+  }
+  section.chapter::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(400px 200px at 100% 0%, rgba(255,209,102,.18), transparent 70%),
+      radial-gradient(400px 200px at 0% 100%, rgba(78,205,196,.14), transparent 70%);
+  }
+  .chapter-head {
+    display: flex; align-items: center; gap: 14px; margin-bottom: 10px;
+  }
+  .chip {
+    font-family: "Fredoka", sans-serif;
+    background: linear-gradient(135deg, var(--primary), var(--accent-dark));
+    color: #fff; padding: 6px 14px; border-radius: 999px;
+    font-weight: 700; font-size: 14px; letter-spacing: .5px;
+    box-shadow: var(--shadow-soft);
+  }
+  .chip.teal { background: linear-gradient(135deg, var(--secondary-dark), #4ea7ff); }
+  .chip.purple { background: linear-gradient(135deg, var(--purple), var(--primary)); }
+  h2.chapter-title {
+    font-size: clamp(22px, 3.2vw, 30px); margin: 0;
+  }
+  .chapter-sub { color: var(--muted); margin: 0 0 18px; }
+
+  /* Concept block */
+  .concept {
+    background: linear-gradient(180deg, #fff7ec, #fff);
+    border: 2px dashed #ffb6cf;
+    border-radius: var(--r-md);
+    padding: 18px 20px; margin: 16px 0;
+    position: relative;
+  }
+  .concept .label {
+    position: absolute; top: -14px; left: 16px;
+    background: var(--primary); color: #fff;
+    padding: 4px 12px; border-radius: 999px; font-weight: 700; font-size: 13px;
+    box-shadow: var(--shadow-soft);
+  }
+  .concept.teal { border-color: #9be7e0; background: linear-gradient(180deg, #effbfa, #fff); }
+  .concept.teal .label { background: var(--secondary-dark); }
+  .concept.amber { border-color: #ffd98a; background: linear-gradient(180deg, #fff8e3, #fff); }
+  .concept.amber .label { background: var(--accent-dark); }
+
+  .key-takeaway {
+    margin: 14px 0; padding: 14px 18px;
+    background: linear-gradient(135deg, #fff5d6, #fff);
+    border-left: 6px solid var(--accent-dark);
+    border-radius: 12px;
+    font-weight: 600;
+  }
+  .key-takeaway .icon { font-size: 22px; margin-right: 8px; }
+
+  /* Fraction display */
+  .frac {
+    display: inline-flex; flex-direction: column; align-items: center;
+    vertical-align: middle; margin: 0 4px; font-family: "Fredoka", sans-serif;
+    font-weight: 600;
+  }
+  .frac .num, .frac .den {
+    padding: 0 8px; line-height: 1.1;
+  }
+  .frac .bar {
+    height: 2px; width: 100%; background: currentColor; margin: 2px 0;
+    border-radius: 2px;
+  }
+  .mixed { display: inline-flex; align-items: center; gap: 4px; font-family: "Fredoka", sans-serif; font-weight: 700; }
+  .mixed .whole { font-size: 1.15em; }
+
+  /* Visual fraction bar — units side-by-side (each unit = one whole) */
+  .bars { display: flex; flex-direction: column; gap: 14px; margin: 14px 0; }
+  .bar-row { display: flex; align-items: center; gap: 12px; }
+  .bar-label { min-width: 90px; font-weight: 700; }
+  .units {
+    display: flex; gap: 6px; flex: 1;
+  }
+  .unit {
+    display: flex; height: 36px; flex: 1;
+    border: 2px solid var(--ink); border-radius: 8px; overflow: hidden;
+    background: #fff;
+  }
+  .unit .cell { flex: 1; border-right: 1px dashed rgba(43,36,64,.35); }
+  .unit .cell:last-child { border-right: none; }
+  .cell.fill { background: repeating-linear-gradient(45deg, #ffb6cf, #ffb6cf 6px, #ff8db5 6px, #ff8db5 12px); }
+  .cell.fill-teal { background: repeating-linear-gradient(45deg, #9be7e0, #9be7e0 6px, #4ecdc4 6px, #4ecdc4 12px); }
+  .cell.fill-amber { background: repeating-linear-gradient(45deg, #ffd98a, #ffd98a 6px, #ffbe4f 6px, #ffbe4f 12px); }
+  .unit.full .cell { background: repeating-linear-gradient(45deg, #ffb6cf, #ffb6cf 6px, #ff8db5 6px, #ff8db5 12px); }
+  .unit.full-teal .cell { background: repeating-linear-gradient(45deg, #9be7e0, #9be7e0 6px, #4ecdc4 6px, #4ecdc4 12px); }
+
+  /* Steps */
+  .steps {
+    display: grid; gap: 12px; margin: 14px 0;
+  }
+  .step {
+    display: grid; grid-template-columns: 44px 1fr; gap: 12px;
+    background: #fff; border: 2px solid rgba(43,36,64,.08);
+    padding: 14px 16px; border-radius: var(--r-md);
+    box-shadow: var(--shadow-soft);
+  }
+  .step .num {
+    width: 40px; height: 40px; border-radius: 12px;
+    display: grid; place-items: center; color: #fff; font-weight: 800;
+    background: linear-gradient(135deg, var(--primary), var(--accent-dark));
+    font-family: "Fredoka", sans-serif;
+  }
+  .step.teal .num { background: linear-gradient(135deg, var(--secondary-dark), #4ea7ff); }
+  .step.purple .num { background: linear-gradient(135deg, var(--purple), var(--primary)); }
+
+  /* Example boxes */
+  .example {
+    background: #f7f3ff;
+    border: 2px solid #d9c8ff;
+    border-radius: var(--r-md);
+    padding: 14px 18px; margin: 12px 0;
+  }
+  .example .tag {
+    display: inline-block; background: var(--purple); color: #fff;
+    font-size: 12px; font-weight: 700; padding: 2px 10px;
+    border-radius: 999px; margin-bottom: 8px;
+  }
+
+  /* Symbol callouts */
+  .symbol-row { display: flex; flex-wrap: wrap; gap: 12px; margin: 10px 0; }
+  .symbol-card {
+    background: #fff; border: 2px solid rgba(43,36,64,.08);
+    border-radius: 12px; padding: 10px 14px; min-width: 130px;
+    box-shadow: var(--shadow-soft); flex: 1;
+  }
+  .symbol-card .sym {
+    font-size: 28px; font-weight: 800; color: var(--primary-dark);
+    font-family: "Fredoka", sans-serif;
+  }
+  .symbol-card .meaning { color: var(--muted); font-size: 14px; }
+
+  /* Quiz */
+  .quiz {
+    background: linear-gradient(180deg, #fff, #fffaf0);
+    border: 2px solid var(--accent);
+    border-radius: var(--r-lg);
+    padding: 22px; margin: 18px 0;
+    box-shadow: var(--shadow);
+  }
+  .quiz h3 {
+    margin: 0 0 6px; display: flex; align-items: center; gap: 10px;
+  }
+  .quiz h3 .emoji {
+    width: 38px; height: 38px; display: grid; place-items: center;
+    background: var(--accent); border-radius: 12px;
+  }
+  .quiz-prompt { font-size: 18px; font-weight: 600; margin: 8px 0 14px; }
+
+  .options {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px;
+  }
+  .opt {
+    cursor: pointer;
+    background: #fff; border: 2px solid rgba(43,36,64,.12);
+    border-radius: 14px; padding: 14px 16px;
+    text-align: center; font-weight: 700;
+    transition: all .15s ease;
+    user-select: none;
+    font-size: 18px;
+  }
+  .opt:hover { transform: translateY(-2px); border-color: var(--primary); }
+  .opt.correct { background: #d8fbe9; border-color: var(--good); color: #0a7a52; }
+  .opt.wrong { background: #ffe0e8; border-color: var(--bad); color: #a01a3c; }
+  .opt.disabled { cursor: not-allowed; opacity: .85; }
+
+  .feedback {
+    margin-top: 12px; padding: 10px 14px;
+    border-radius: 12px; font-weight: 600; display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.good { background: #d8fbe9; color: #0a7a52; border: 2px solid var(--good); }
+  .feedback.bad  { background: #ffe0e8; color: #a01a3c; border: 2px solid var(--bad); }
+
+  /* Drag & build (extension) */
+  .summary-card {
+    background: linear-gradient(135deg, #2b2440, #4a3d6a);
+    color: #fff; border-radius: var(--r-lg);
+    padding: 24px; margin: 22px 0;
+    box-shadow: var(--shadow);
+  }
+  .summary-card h3 { margin: 0 0 10px; color: var(--accent); }
+  .summary-card ul { margin: 0; padding-left: 20px; }
+  .summary-card li { margin: 6px 0; }
+
+  /* Score bar */
+  .score-bar {
+    position: fixed; right: 20px; bottom: 20px; z-index: 60;
+    background: #fff; border: 2px solid var(--ink);
+    box-shadow: var(--shadow);
+    padding: 10px 16px; border-radius: 999px;
+    font-weight: 800; display: flex; align-items: center; gap: 8px;
+  }
+  .score-bar .star { color: var(--accent-dark); font-size: 20px; }
+
+  /* Footer */
+  footer {
+    text-align: center; color: var(--muted);
+    padding: 30px 22px 50px; font-size: 14px;
+  }
+
+  /* Small screens */
+  @media (max-width: 640px) {
+    nav.toc { display: none; }
+    section.chapter { padding: 22px 18px; }
+    .bar-label { min-width: 70px; font-size: 14px; }
+  }
+
+  /* Highlight */
+  mark {
+    background: linear-gradient(transparent 60%, #ffe680 60%);
+    color: inherit; padding: 0 2px;
+  }
+  .pink { color: var(--primary-dark); font-weight: 700; }
+  .teal { color: var(--secondary-dark); font-weight: 700; }
+  .amber { color: var(--accent-dark); font-weight: 700; }
+  .purple { color: var(--purple); font-weight: 700; }
+
+  /* Short division (短除法) */
+  .shortdiv-wrap {
+    display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start;
+    margin: 14px 0;
+  }
+  .shortdiv {
+    background: #fff;
+    border: 2px solid rgba(43,36,64,.10);
+    border-radius: var(--r-md);
+    padding: 18px 22px;
+    box-shadow: var(--shadow-soft);
+    font-family: "Fredoka", sans-serif;
+    min-width: 230px;
+  }
+  .shortdiv .caption {
+    font-family: "Noto Sans TC", sans-serif;
+    font-size: 14px; color: var(--muted); margin-bottom: 10px; font-weight: 600;
+  }
+  .sd-table { display: grid; grid-template-columns: auto auto auto; gap: 0; align-items: center; }
+  .sd-divisor {
+    text-align: right; padding: 6px 10px 6px 0;
+    font-size: 22px; font-weight: 700; color: var(--primary-dark);
+    border-right: 3px solid var(--ink);
+  }
+  .sd-row {
+    display: contents;
+  }
+  .sd-num, .sd-den {
+    padding: 6px 14px;
+    font-size: 22px; font-weight: 700; color: var(--ink);
+    text-align: center;
+  }
+  .sd-num { border-bottom: 2px solid var(--ink); }
+  .sd-den { padding-top: 8px; }
+  .sd-final {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 2px dashed rgba(43,36,64,.2);
+    font-family: "Noto Sans TC", sans-serif;
+    text-align: center;
+  }
+  .sd-final .frac { font-size: 22px; }
+  .sd-hcf {
+    display: inline-block; margin-top: 6px;
+    background: var(--accent); color: #5a3b00;
+    padding: 4px 12px; border-radius: 999px;
+    font-weight: 700; font-size: 13px;
+  }
+
+  /* Equation row */
+  .eqrow {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+    font-size: 22px; font-family: "Fredoka", sans-serif; font-weight: 600;
+    background: #fff; padding: 12px 16px; border-radius: 12px;
+    border: 2px solid rgba(43,36,64,.08); box-shadow: var(--shadow-soft);
+    margin: 10px 0;
+  }
+  .op { font-weight: 700; color: var(--primary-dark); padding: 0 4px; }
+  .small { font-size: 14px; color: var(--muted); }
+
+  /* Print */
+  @media print {
+    .topbar, .score-bar, .quiz { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-badge">13</div>
+      <div>數學筆記 ‧ 第13章</div>
+    </div>
+    <nav class="toc">
+      <a href="#s1">分數比較</a>
+      <a href="#s2">擴分</a>
+      <a href="#s3">約分</a>
+      <a href="#s4">最簡分數</a>
+      <a href="#s5">短除法</a>
+      <a href="#quiz">小測驗</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <span class="doodle d1">✏️</span>
+  <span class="doodle d2">🌟</span>
+  <span class="doodle d3">📐</span>
+  <span class="eyebrow">小學數學 ‧ 四年級下冊</span>
+  <h1>分數的<span class="pink">比較</span>、<span class="teal">擴分</span>和<span class="amber">約分</span></h1>
+  <p class="lead">一頁學會三大重點：怎樣比較帶分數的大小、把分數「變大」（擴分）和「變小」（約分），最後找出<strong>最簡分數</strong>。一邊看，一邊試做題目吧！</p>
+  <div class="author-badge">
+    <span class="author-avatar">K</span>
+    <span>製作人：<strong>Kin Sir</strong></span>
+  </div>
+</div>
+
+<main>
+
+  <!-- ============ S1 ============ -->
+  <section class="chapter" id="s1">
+    <div class="chapter-head">
+      <span class="chip">重點 1</span>
+      <h2 class="chapter-title">分數的大小比較</h2>
+    </div>
+    <p class="chapter-sub">學會比較 <strong>同分母、同分子及帶分數</strong> 的大小。</p>
+
+    <div class="concept">
+      <span class="label">概念 1 ‧ 比整數</span>
+      <p>比較帶分數的大小時，<mark>可先比較整數部分</mark>。整數部分愈大，帶分數的數值就愈大。</p>
+      <div class="example">
+        <span class="tag">例子</span>
+        <div>比較
+          <span class="mixed"><span class="whole">1</span><span class="frac"><span class="num">2</span><span class="bar"></span><span class="den">3</span></span></span>
+          和
+          <span class="mixed"><span class="whole">2</span><span class="frac"><span class="num">1</span><span class="bar"></span><span class="den">3</span></span></span>
+          ：
+        </div>
+        <p class="small">每一個方格代表 <strong>1 個整體</strong>（分成 3 等份）：</p>
+        <div class="bars">
+          <div class="bar-row">
+            <span class="bar-label">1<span class="frac" style="font-size:14px"><span class="num">2</span><span class="bar"></span><span class="den">3</span></span></span>
+            <div class="units">
+              <div class="unit full"><div class="cell"></div><div class="cell"></div><div class="cell"></div></div>
+              <div class="unit"><div class="cell fill"></div><div class="cell fill"></div><div class="cell"></div></div>
+              <div class="unit"><div class="cell"></div><div class="cell"></div><div class="cell"></div></div>
+            </div>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">2<span class="frac" style="font-size:14px"><span class="num">1</span><span class="bar"></span><span class="den">3</span></span></span>
+            <div class="units">
+              <div class="unit full-teal"><div class="cell"></div><div class="cell"></div><div class="cell"></div></div>
+              <div class="unit full-teal"><div class="cell"></div><div class="cell"></div><div class="cell"></div></div>
+              <div class="unit"><div class="cell fill-teal"></div><div class="cell"></div><div class="cell"></div></div>
+            </div>
+          </div>
+        </div>
+        <p>因為 <span class="pink">1 &lt; 2</span>，所以
+          <span class="mixed"><span class="whole">1</span><span class="frac"><span class="num">2</span><span class="bar"></span><span class="den">3</span></span></span>
+          <span class="op">&lt;</span>
+          <span class="mixed"><span class="whole">2</span><span class="frac"><span class="num">1</span><span class="bar"></span><span class="den">3</span></span></span>。</p>
+      </div>
+    </div>
+
+    <div class="concept teal">
+      <span class="label">概念 2 ‧ 整數相同就比分數部分（如分母相同）</span>
+      <p>如果整數部分<strong>相同</strong>，再比較它們的<strong>分數部分</strong>；當<strong>分母相同</strong>時，<mark>分子愈大，分數愈大</mark>。</p>
+      <div class="example">
+        <span class="tag">例子</span>
+        <div>比較
+          <span class="mixed"><span class="whole">4</span><span class="frac"><span class="num">1</span><span class="bar"></span><span class="den">6</span></span></span>
+          和
+          <span class="mixed"><span class="whole">4</span><span class="frac"><span class="num">5</span><span class="bar"></span><span class="den">6</span></span></span>
+          ：
+        </div>
+        <div class="steps">
+          <div class="step teal"><div class="num">1</div><div>整數部分相同，都是 <span class="teal">4</span>。</div></div>
+          <div class="step teal"><div class="num">2</div><div>比分數部分：<span class="frac"><span class="num">1</span><span class="bar"></span><span class="den">6</span></span> &lt; <span class="frac"><span class="num">5</span><span class="bar"></span><span class="den">6</span></span></div></div>
+          <div class="step teal"><div class="num">✓</div><div>所以
+            <span class="mixed"><span class="whole">4</span><span class="frac"><span class="num">1</span><span class="bar"></span><span class="den">6</span></span></span>
+            <span class="op">&lt;</span>
+            <span class="mixed"><span class="whole">4</span><span class="frac"><span class="num">5</span><span class="bar"></span><span class="den">6</span></span></span>
+          </div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="symbol-row">
+      <div class="symbol-card"><div class="sym">∵</div><div class="meaning">表示「<strong>因為</strong>」</div></div>
+      <div class="symbol-card"><div class="sym">∴</div><div class="meaning">表示「<strong>所以</strong>」</div></div>
+      <div class="symbol-card"><div class="sym">&lt; &gt;</div><div class="meaning">小於 / 大於</div></div>
+    </div>
+
+    <div class="concept amber">
+      <span class="label">概念 3 · 同分子比分母</span>
+      <p>當兩個分數的<strong>分子相同</strong>，分母愈<span class="amber">小</span>，每一份就愈<span class="amber">大</span>，所以這個分數愈大。</p>
+      <p class="small">口訣：<mark>分子一樣，分母愈小數值愈大！</mark>（切越少份，每份越大）</p>
+      <div class="example">
+        <span class="tag">例子</span>
+        <div>比較
+          <span class="frac"><span class="num">3</span><span class="bar"></span><span class="den">4</span></span>
+          和
+          <span class="frac"><span class="num">3</span><span class="bar"></span><span class="den">8</span></span>
+          ：兩個分子都是 3。
+        </div>
+        <p class="small">兩個一樣大的蛋糕，一個切 4 份、一個切 8 份：</p>
+        <div class="bars">
+          <div class="bar-row">
+            <span class="bar-label"><span class="frac"><span class="num">3</span><span class="bar"></span><span class="den">4</span></span></span>
+            <div class="units">
+              <div class="unit" style="flex:1">
+                <div class="cell fill-amber"></div>
+                <div class="cell fill-amber"></div>
+                <div class="cell fill-amber"></div>
+                <div class="cell"></div>
+              </div>
+            </div>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label"><span class="frac"><span class="num">3</span><span class="bar"></span><span class="den">8</span></span></span>
+            <div class="units">
+              <div class="unit" style="flex:1">
+                <div class="cell fill-amber"></div>
+                <div class="cell fill-amber"></div>
+                <div class="cell fill-amber"></div>
+                <div class="cell"></div>
+                <div class="cell"></div>
+                <div class="cell"></div>
+                <div class="cell"></div>
+                <div class="cell"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p>吃了一樣多份 (3 份)，但<span class="amber">切 4 份</span>的那份明顯較大。所以
+          <span class="frac"><span class="num">3</span><span class="bar"></span><span class="den">4</span></span>
+          <span class="op">&gt;</span>
+          <span class="frac"><span class="num">3</span><span class="bar"></span><span class="den">8</span></span>。
+        </p>
+      </div>
+      <div class="example">
+        <span class="tag">另一個例子</span>
+        <p>排列
+          <span class="frac"><span class="num">5</span><span class="bar"></span><span class="den">6</span></span>、
+          <span class="frac"><span class="num">5</span><span class="bar"></span><span class="den">9</span></span>、
+          <span class="frac"><span class="num">5</span><span class="bar"></span><span class="den">12</span></span>
+          由大至小：
+        </p>
+        <p>分子都是 5，分母越小數值越大：6 &lt; 9 &lt; 12，所以
+          <span class="frac"><span class="num">5</span><span class="bar"></span><span class="den">6</span></span>
+          <span class="op">&gt;</span>
+          <span class="frac"><span class="num">5</span><span class="bar"></span><span class="den">9</span></span>
+          <span class="op">&gt;</span>
+          <span class="frac"><span class="num">5</span><span class="bar"></span><span class="den">12</span></span>。
+        </p>
+      </div>
+    </div>
+
+    <div class="key-takeaway">
+      <span class="icon">💡</span>一頁表看清：
+      <ul style="margin:6px 0; padding-left:22px">
+        <li><span class="pink">同分母</span>：<strong>分子越大，分數越大</strong>。</li>
+        <li><span class="amber">同分子</span>：<strong>分母越小，分數越大</strong>（切越少份每份越大）。</li>
+        <li><span class="teal">帶分數</span>：<strong>先比整數，整數一樣再比分數部分</strong>。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ S2 ============ -->
+  <section class="chapter" id="s2">
+    <div class="chapter-head">
+      <span class="chip teal">重點 2</span>
+      <h2 class="chapter-title">擴分（把分數「變大」）</h2>
+    </div>
+    <p class="chapter-sub">把分子和分母同時乘以同一個數，分數的數值<strong>不變</strong>。</p>
+
+    <div class="concept teal">
+      <span class="label">擴分定義</span>
+      <p>把分子和分母<mark>同時乘以同一個數（比 1 大）</mark>，分數的數值不變，這個過程稱為 <span class="teal">擴分</span>。利用擴分得到的分數叫做<strong>等值分數</strong>。</p>
+      <div class="bars">
+        <div class="bar-row">
+          <span class="bar-label"><span class="frac"><span class="num">1</span><span class="bar"></span><span class="den">2</span></span></span>
+          <div class="units">
+            <div class="unit" style="flex:1"><div class="cell fill-teal"></div><div class="cell"></div></div>
+          </div>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label"><span class="frac"><span class="num">2</span><span class="bar"></span><span class="den">4</span></span></span>
+          <div class="units">
+            <div class="unit" style="flex:1"><div class="cell fill-teal"></div><div class="cell fill-teal"></div><div class="cell"></div><div class="cell"></div></div>
+          </div>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label"><span class="frac"><span class="num">4</span><span class="bar"></span><span class="den">8</span></span></span>
+          <div class="units">
+            <div class="unit" style="flex:1">
+              <div class="cell fill-teal"></div><div class="cell fill-teal"></div>
+              <div class="cell fill-teal"></div><div class="cell fill-teal"></div>
+              <div class="cell"></div><div class="cell"></div>
+              <div class="cell"></div><div class="cell"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p>三條長條着色面積一樣，所以
+        <span class="frac"><span class="num">1</span><span class="bar"></span><span class="den">2</span></span> =
+        <span class="frac"><span class="num">2</span><span class="bar"></span><span class="den">4</span></span> =
+        <span class="frac"><span class="num">4</span><span class="bar"></span><span class="den">8</span></span>。
+      </p>
+    </div>
+
+    <div class="example">
+      <span class="tag">公式</span>
+      <div class="eqrow">
+        <span class="frac"><span class="num">1</span><span class="bar"></span><span class="den">2</span></span>
+        <span class="op">=</span>
+        <span class="frac"><span class="num">1 × 2</span><span class="bar"></span><span class="den">2 × 2</span></span>
+        <span class="op">=</span>
+        <span class="frac"><span class="num">2</span><span class="bar"></span><span class="den">4</span></span>
+        <span class="small">（同乘以 2）</span>
+      </div>
+      <div class="eqrow">
+        <span class="frac"><span class="num">1</span><span class="bar"></span><span class="den">2</span></span>
+        <span class="op">=</span>
+        <span class="frac"><span class="num">1 × 4</span><span class="bar"></span><span class="den">2 × 4</span></span>
+        <span class="op">=</span>
+        <span class="frac"><span class="num">4</span><span class="bar"></span><span class="den">8</span></span>
+        <span class="small">（同乘以 4）</span>
+      </div>
+      <div class="eqrow">
+        <span class="frac"><span class="num">2</span><span class="bar"></span><span class="den">7</span></span>
+        <span class="op">=</span>
+        <span class="frac"><span class="num">2 × 3</span><span class="bar"></span><span class="den">7 × 3</span></span>
+        <span class="op">=</span>
+        <span class="frac"><span class="num">6</span><span class="bar"></span><span class="den">21</span></span>
+      </div>
+    </div>
+
+    <div class="key-takeaway">
+      <span class="icon">⭐</span>口訣：<strong>分子乘幾多，分母也要乘幾多！</strong>（×1 不算擴分喔）
+    </div>
+  </section>
+
+  <!-- ============ S3 ============ -->
+  <section class="chapter" id="s3">
+    <div class="chapter-head">
+      <span class="chip purple">重點 3</span>
+      <h2 class="chapter-title">約分（把分數「變小」）</h2>
+    </div>
+    <p class="chapter-sub">把分子和分母同時除以它們的<strong>公因數</strong>（1 除外），分數的數值<strong>不變</strong>。</p>
+
+    <div class="concept">
+      <span class="label">約分定義</span>
+      <p>把分子和分母<mark>同時除以它們的公因數（1 除外）</mark>，分數的數值不變，這個過程稱為 <span class="pink">約分</span>。</p>
+      <div class="example">
+        <span class="tag">番茄園例子</span>
+        <p>農田中的
+          <span class="frac"><span class="num">6</span><span class="bar"></span><span class="den">18</span></span>
+          種了番茄。當把多餘的籬笆移除後：</p>
+        <div class="eqrow">
+          <span class="frac"><span class="num">6</span><span class="bar"></span><span class="den">18</span></span>
+          <span class="op">=</span>
+          <span class="frac"><span class="num">6 ÷ 2</span><span class="bar"></span><span class="den">18 ÷ 2</span></span>
+          <span class="op">=</span>
+          <span class="frac"><span class="num">3</span><span class="bar"></span><span class="den">9</span></span>
+          <span class="op">=</span>
+          <span class="frac"><span class="num">3 ÷ 3</span><span class="bar"></span><span class="den">9 ÷ 3</span></span>
+          <span class="op">=</span>
+          <span class="frac"><span class="num">1</span><span class="bar"></span><span class="den">3</span></span>
+        </div>
+        <p class="small">這三個分數其實一樣多，只是切的份數不同而已。</p>
+      </div>
+    </div>
+
+    <div class="key-takeaway">
+      <span class="icon">⭐</span>擴分 vs 約分：擴分是 <span class="teal">×</span> 同一個數；約分是 <span class="pink">÷</span> 同一個公因數。
+    </div>
+  </section>
+
+  <!-- ============ S4 ============ -->
+  <section class="chapter" id="s4">
+    <div class="chapter-head">
+      <span class="chip">最簡分數</span>
+      <h2 class="chapter-title">什麼是最簡分數？</h2>
+    </div>
+
+    <div class="concept amber">
+      <span class="label">定義</span>
+      <p>分子和分母<mark>不能再約分</mark>的分數，稱為 <span class="amber">最簡分數</span>。也就是分子和分母的<strong>公因數只有 1</strong>。</p>
+      <p>例如：
+        <span class="frac"><span class="num">2</span><span class="bar"></span><span class="den">3</span></span>、
+        <span class="frac"><span class="num">7</span><span class="bar"></span><span class="den">2</span></span>、
+        <span class="frac"><span class="num">13</span><span class="bar"></span><span class="den">8</span></span>
+        都是最簡分數。
+      </p>
+    </div>
+
+    <div class="example">
+      <span class="tag">小技巧</span>
+      <p>想<strong>一次約分</strong>就得到最簡分數？利用分子和分母的<span class="amber">最大公因數（H.C.F.）</span>來除！</p>
+      <div class="eqrow">
+        <span class="frac"><span class="num">60</span><span class="bar"></span><span class="den">84</span></span>
+        <span class="op">=</span>
+        <span class="frac"><span class="num">60 ÷ 12</span><span class="bar"></span><span class="den">84 ÷ 12</span></span>
+        <span class="op">=</span>
+        <span class="frac"><span class="num">5</span><span class="bar"></span><span class="den">7</span></span>
+        <span class="small">（12 是 60 和 84 的最大公因數）</span>
+      </div>
+    </div>
+
+    <div class="key-takeaway">
+      <span class="icon">📌</span>所有分數運算的<strong>最終答案，必須以最簡分數表示</strong>。
+    </div>
+  </section>
+
+  <!-- ============ S5: Short Division ============ -->
+  <section class="chapter" id="s5">
+    <div class="chapter-head">
+      <span class="chip teal">實用技巧</span>
+      <h2 class="chapter-title">用「短除法」化為最簡分數</h2>
+    </div>
+    <p class="chapter-sub">一次就能整齊找出所有公因數，是化簡分數最直接、最不易出錯的方法。</p>
+
+    <div class="concept teal">
+      <span class="label">怎樣做？3 個步驟</span>
+      <div class="steps">
+        <div class="step teal"><div class="num">1</div><div>把<strong>分子與分母</strong>一起寫在左邊（分子在上、分母在下）。</div></div>
+        <div class="step teal"><div class="num">2</div><div>在左邊寫上它們的<strong>公因數</strong>（從小試：2、3、5、7…），到兩邊都能被整除為止。</div></div>
+        <div class="step teal"><div class="num">3</div><div>一直除到剩下的分子、分母<strong>只剩 1 這個公因數</strong>為止，剩下的就是<span class="amber">最簡分數</span>！</div></div>
+      </div>
+    </div>
+
+    <p>讓我們看兩個例子：</p>
+
+    <div class="shortdiv-wrap">
+
+      <!-- Example A: 60/84 -->
+      <div class="shortdiv">
+        <div class="caption">例一：化簡 <span class="frac" style="font-size:14px"><span class="num">60</span><span class="bar"></span><span class="den">84</span></span></div>
+        <div class="sd-table">
+          <!-- row 1: ÷2 -->
+          <div class="sd-divisor">2</div>
+          <div class="sd-num">60</div>
+          <div class="sd-num">84</div>
+          <!-- row 2: ÷2 -->
+          <div class="sd-divisor">2</div>
+          <div class="sd-num">30</div>
+          <div class="sd-num">42</div>
+          <!-- row 3: ÷3 -->
+          <div class="sd-divisor">3</div>
+          <div class="sd-num">15</div>
+          <div class="sd-num">21</div>
+          <!-- final row -->
+          <div class="sd-divisor">&nbsp;</div>
+          <div class="sd-den" style="color:var(--secondary-dark)">5</div>
+          <div class="sd-den" style="color:var(--secondary-dark)">7</div>
+        </div>
+        <div class="sd-final">
+          ∴ <span class="frac"><span class="num">60</span><span class="bar"></span><span class="den">84</span></span>
+          = <span class="frac"><span class="num">5</span><span class="bar"></span><span class="den">7</span></span>
+          <div><span class="sd-hcf">H.C.F. = 2 × 2 × 3 = 12</span></div>
+        </div>
+      </div>
+
+      <!-- Example B: 24/36 -->
+      <div class="shortdiv">
+        <div class="caption">例二：化簡 <span class="frac" style="font-size:14px"><span class="num">24</span><span class="bar"></span><span class="den">36</span></span></div>
+        <div class="sd-table">
+          <div class="sd-divisor">2</div>
+          <div class="sd-num">24</div>
+          <div class="sd-num">36</div>
+          <div class="sd-divisor">2</div>
+          <div class="sd-num">12</div>
+          <div class="sd-num">18</div>
+          <div class="sd-divisor">3</div>
+          <div class="sd-num">6</div>
+          <div class="sd-num">9</div>
+          <div class="sd-divisor">&nbsp;</div>
+          <div class="sd-den" style="color:var(--secondary-dark)">2</div>
+          <div class="sd-den" style="color:var(--secondary-dark)">3</div>
+        </div>
+        <div class="sd-final">
+          ∴ <span class="frac"><span class="num">24</span><span class="bar"></span><span class="den">36</span></span>
+          = <span class="frac"><span class="num">2</span><span class="bar"></span><span class="den">3</span></span>
+          <div><span class="sd-hcf">H.C.F. = 2 × 2 × 3 = 12</span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="concept amber">
+      <span class="label">小心陷阱</span>
+      <ul style="margin:6px 0; padding-left:22px">
+        <li>每一步都要確認<strong>內部兩個數都能被除盡</strong>，否則不可以除。</li>
+        <li>除數不一定要從 2 開始——只要是<strong>兩邊的公因數</strong>都可以（如 3、5、7…）。</li>
+        <li>把<strong>左邊所有除數相乘</strong>，就是分子與分母的最大公因數 (H.C.F.)。</li>
+        <li>如果上面兩個數本來就是<strong>質數（只能被 1 和本身整除）</strong>，就不能再除，它本身已是最簡分數。</li>
+      </ul>
+    </div>
+
+    <div class="key-takeaway">
+      <span class="icon">⚡</span>短除法口訣：<strong>左邊除數一步一步試，上下齊齊除下去；除到兩邊只剩公因 1，上下便是最簡雙。</strong>
+    </div>
+  </section>
+
+  <!-- ============ QUIZ ============ -->
+  <section class="chapter" id="quiz">
+    <div class="chapter-head">
+      <span class="chip teal">小測驗</span>
+      <h2 class="chapter-title">考考你！</h2>
+    </div>
+    <p class="chapter-sub">每題完成後會即時告訴你對錯。加油！</p>
+
+    <div id="quiz-container"></div>
+
+    <div id="finalCard" class="summary-card" style="display:none">
+      <h3>🎉 任務完成</h3>
+      <p>你的得分：<span id="finalScore" style="font-size:28px;font-family:'Fredoka',sans-serif;color:var(--accent)">0</span> / <span id="finalTotal">0</span></p>
+      <p id="finalMsg"></p>
+      <button onclick="resetQuiz()" style="background:var(--accent);border:none;padding:10px 20px;border-radius:999px;font-weight:700;cursor:pointer;font-family:inherit">再玩一次 ↻</button>
+    </div>
+  </section>
+
+  <!-- Summary -->
+  <section class="summary-card">
+    <h3>📚 一頁總結</h3>
+    <ul>
+      <li><strong>同分母比較</strong>：分子越大，分數越大。</li>
+      <li><strong>同分子比較</strong>：分母越小，分數越大（切越少份每份越大）。</li>
+      <li><strong>比較帶分數</strong>：先比整數，整數相同再比分數部分。</li>
+      <li><strong>擴分</strong>：分子分母 <span style="color:var(--secondary)">同乘以</span> 同一個數（&gt;1）→ 等值分數。</li>
+      <li><strong>約分</strong>：分子分母 <span style="color:var(--primary)">同除以</span> 公因數 → 等值分數。</li>
+      <li><strong>最簡分數</strong>：分子和分母只有公因數 1。利用<strong>最大公因數</strong>一次除完最快。</li>
+      <li><strong>短除法</strong>：逐步除以公因數，直至上下只剩公因 1；左邊除數相乘 = H.C.F.。</li>
+      <li>運算的最終答案，<strong>必須化為最簡分數</strong>。</li>
+    </ul>
+  </section>
+
+</main>
+
+<div class="score-bar"><span class="star">⭐</span><span id="scoreLive">0</span> / <span id="totalLive">0</span></div>
+
+<footer>
+  製作人：<strong>Kin Sir</strong><br />
+  教材參考：四年級下冊 第13章《分數的比較、擴分和約分》
+</footer>
+
+<script>
+/* ================== Quiz Engine ================== */
+const QUESTIONS = [
+  {
+    type: 'compare',
+    prompt: '比較大小：在 ◯ 中填入「&lt;」或「&gt;」',
+    expr: '8 <span class="frac"><span class="num">2</span><span class="bar"></span><span class="den">5</span></span>  ◯  6 <span class="frac"><span class="num">4</span><span class="bar"></span><span class="den">5</span></span>',
+    options: ['&gt;', '&lt;', '='],
+    answer: 0,
+    explain: '整數 8 &gt; 6，所以 8 <sup>2</sup>⁄<sub>5</sub> &gt; 6 <sup>4</sup>⁄<sub>5</sub>。'
+  },
+  {
+    type: 'compare',
+    prompt: '比較大小',
+    expr: '3 <span class="frac"><span class="num">7</span><span class="bar"></span><span class="den">12</span></span>  ◯  3 <span class="frac"><span class="num">11</span><span class="bar"></span><span class="den">12</span></span>',
+    options: ['&gt;', '&lt;', '='],
+    answer: 1,
+    explain: '整數一樣（都是 3），分母相同，比分子：7 &lt; 11。'
+  },
+  {
+    type: 'compare',
+    prompt: '同分子比較：比一比',
+    expr: '<span class="frac"><span class="num">7</span><span class="bar"></span><span class="den">10</span></span>  ◯  <span class="frac"><span class="num">7</span><span class="bar"></span><span class="den">15</span></span>',
+    options: ['&gt;', '&lt;', '='],
+    answer: 0,
+    explain: '分子一樣都是 7，分母 10 &lt; 15。分母越小每份越大，所以 <sup>7</sup>⁄<sub>10</sub> &gt; <sup>7</sup>⁄<sub>15</sub>。'
+  },
+  {
+    type: 'fill',
+    prompt: '排列：把以下同分子分數由<strong>小至大</strong>排列。',
+    expr: '<span class="frac"><span class="num">4</span><span class="bar"></span><span class="den">5</span></span>、<span class="frac"><span class="num">4</span><span class="bar"></span><span class="den">7</span></span>、<span class="frac"><span class="num">4</span><span class="bar"></span><span class="den">11</span></span>',
+    options: [
+      '⁴⁄₅ &lt; ⁴⁄₇ &lt; ⁴⁄₁₁',
+      '⁴⁄₇ &lt; ⁴⁄₅ &lt; ⁴⁄₁₁',
+      '⁴⁄₁₁ &lt; ⁴⁄₇ &lt; ⁴⁄₅',
+      '⁴⁄₁₁ &lt; ⁴⁄₅ &lt; ⁴⁄₇'
+    ],
+    answer: 2,
+    explain: '分子都是 4，分母越大分數越小：11 &gt; 7 &gt; 5，所以由小至大是 ⁴⁄₁₁ &lt; ⁴⁄₇ &lt; ⁴⁄₅。'
+  },
+  {
+    type: 'fill',
+    prompt: '擴分填空：',
+    expr: '<span class="frac"><span class="num">5</span><span class="bar"></span><span class="den">8</span></span> = <span class="frac"><span class="num">?</span><span class="bar"></span><span class="den">56</span></span>',
+    options: ['28', '35', '40', '45'],
+    answer: 1,
+    explain: '分母 8 × 7 = 56，所以分子 5 × 7 = <strong>35</strong>。'
+  },
+  {
+    type: 'fill',
+    prompt: '擴分填空：',
+    expr: '<span class="frac"><span class="num">2</span><span class="bar"></span><span class="den">7</span></span> = <span class="frac"><span class="num">?</span><span class="bar"></span><span class="den">21</span></span>',
+    options: ['4', '6', '8', '14'],
+    answer: 1,
+    explain: '分母 7 × 3 = 21，分子 2 × 3 = <strong>6</strong>。'
+  },
+  {
+    type: 'fill',
+    prompt: '約分：化為最簡分數',
+    expr: '<span class="frac"><span class="num">15</span><span class="bar"></span><span class="den">18</span></span> = ?',
+    options: [
+      '<span class="frac"><span class="num">3</span><span class="bar"></span><span class="den">4</span></span>',
+      '<span class="frac"><span class="num">5</span><span class="bar"></span><span class="den">6</span></span>',
+      '<span class="frac"><span class="num">5</span><span class="bar"></span><span class="den">9</span></span>',
+      '<span class="frac"><span class="num">15</span><span class="bar"></span><span class="den">18</span></span>'
+    ],
+    answer: 1,
+    explain: '15 和 18 的最大公因數是 3。15÷3 = 5；18÷3 = 6 → <sup>5</sup>⁄<sub>6</sub>。'
+  },
+  {
+    type: 'fill',
+    prompt: '短除法：下列哪個是 <span class="frac" style="font-size:14px"><span class="num">36</span><span class="bar"></span><span class="den">48</span></span> 的<strong>最簡分數</strong>？',
+    expr: '提示：36 和 48 的最大公因數是 12',
+    options: [
+      '<span class="frac"><span class="num">3</span><span class="bar"></span><span class="den">4</span></span>',
+      '<span class="frac"><span class="num">6</span><span class="bar"></span><span class="den">8</span></span>',
+      '<span class="frac"><span class="num">9</span><span class="bar"></span><span class="den">12</span></span>',
+      '<span class="frac"><span class="num">12</span><span class="bar"></span><span class="den">16</span></span>'
+    ],
+    answer: 0,
+    explain: '短除法：36, 48 ÷2→ 18, 24 ÷2→ 9, 12 ÷3→ 3, 4。所以答案是 <sup>3</sup>⁄<sub>4</sub>。'
+  },
+  {
+    type: 'fill',
+    prompt: '約分：化為最簡分數',
+    expr: '<span class="frac"><span class="num">21</span><span class="bar"></span><span class="den">98</span></span> = ?',
+    options: [
+      '<span class="frac"><span class="num">3</span><span class="bar"></span><span class="den">14</span></span>',
+      '<span class="frac"><span class="num">7</span><span class="bar"></span><span class="den">14</span></span>',
+      '<span class="frac"><span class="num">3</span><span class="bar"></span><span class="den">7</span></span>',
+      '<span class="frac"><span class="num">21</span><span class="bar"></span><span class="den">49</span></span>'
+    ],
+    answer: 0,
+    explain: '21 和 98 的最大公因數是 7。21÷7 = 3；98÷7 = 14 → <sup>3</sup>⁄<sub>14</sub>。'
+  },
+  {
+    type: 'fill',
+    prompt: '排列：把以下分數由小至大排列出來。',
+    expr: '4 <span class="frac"><span class="num">2</span><span class="bar"></span><span class="den">9</span></span>、4 <span class="frac"><span class="num">7</span><span class="bar"></span><span class="den">9</span></span>、4 <span class="frac"><span class="num">5</span><span class="bar"></span><span class="den">9</span></span>',
+    options: [
+      '4²⁄₉ &lt; 4⁵⁄₉ &lt; 4⁷⁄₉',
+      '4⁷⁄₉ &lt; 4⁵⁄₉ &lt; 4²⁄₉',
+      '4⁵⁄₉ &lt; 4²⁄₉ &lt; 4⁷⁄₉',
+      '4²⁄₉ &lt; 4⁷⁄₉ &lt; 4⁵⁄₉'
+    ],
+    answer: 0,
+    explain: '整數都是 4，比分子：2 &lt; 5 &lt; 7。'
+  },
+  {
+    type: 'fill',
+    prompt: '判斷：以下哪一個<strong>不是</strong>最簡分數？',
+    expr: '請選出可以再約分的分數',
+    options: [
+      '<span class="frac"><span class="num">2</span><span class="bar"></span><span class="den">3</span></span>',
+      '<span class="frac"><span class="num">7</span><span class="bar"></span><span class="den">2</span></span>',
+      '<span class="frac"><span class="num">8</span><span class="bar"></span><span class="den">12</span></span>',
+      '<span class="frac"><span class="num">13</span><span class="bar"></span><span class="den">8</span></span>'
+    ],
+    answer: 2,
+    explain: '8 和 12 的公因數有 1、2、4，可再約分為 <sup>2</sup>⁄<sub>3</sub>。'
+  }
+];
+
+let score = 0;
+let answeredCount = 0;
+const total = QUESTIONS.length;
+
+function buildQuiz() {
+  const container = document.getElementById('quiz-container');
+  container.innerHTML = '';
+  document.getElementById('totalLive').textContent = total;
+  document.getElementById('scoreLive').textContent = score;
+
+  QUESTIONS.forEach((q, i) => {
+    const card = document.createElement('div');
+    card.className = 'quiz';
+    card.innerHTML = `
+      <h3><span class="emoji">❓</span>第 ${i+1} 題 ‧ ${q.prompt}</h3>
+      <div class="quiz-prompt">${q.expr}</div>
+      <div class="options" data-q="${i}">
+        ${q.options.map((o, k) => `<div class="opt" data-k="${k}">${o}</div>`).join('')}
+      </div>
+      <div class="feedback" id="fb-${i}"></div>
+    `;
+    container.appendChild(card);
+  });
+
+  container.querySelectorAll('.options').forEach(group => {
+    group.addEventListener('click', e => {
+      const opt = e.target.closest('.opt');
+      if (!opt) return;
+      const qi = parseInt(group.dataset.q);
+      if (group.dataset.done === '1') return;
+      const k = parseInt(opt.dataset.k);
+      const correct = QUESTIONS[qi].answer;
+      group.dataset.done = '1';
+      group.querySelectorAll('.opt').forEach(o => o.classList.add('disabled'));
+      if (k === correct) {
+        opt.classList.add('correct');
+        score++;
+        showFB(qi, true, QUESTIONS[qi].explain);
+      } else {
+        opt.classList.add('wrong');
+        group.querySelector(`.opt[data-k="${correct}"]`).classList.add('correct');
+        showFB(qi, false, QUESTIONS[qi].explain);
+      }
+      answeredCount++;
+      document.getElementById('scoreLive').textContent = score;
+      if (answeredCount === total) finish();
+    });
+  });
+}
+
+function showFB(i, good, msg) {
+  const fb = document.getElementById('fb-' + i);
+  fb.className = 'feedback show ' + (good ? 'good' : 'bad');
+  fb.innerHTML = (good ? '✅ 答對了！' : '❌ 再想想：') + ' ' + msg;
+}
+
+function finish() {
+  const card = document.getElementById('finalCard');
+  card.style.display = 'block';
+  document.getElementById('finalScore').textContent = score;
+  document.getElementById('finalTotal').textContent = total;
+  let msg = '';
+  if (score === total)        msg = '太棒了！全部答對，分數小達人就是你！';
+  else if (score >= total*0.7) msg = '做得很好！再溫習一下錯題就完美了。';
+  else if (score >= total*0.4) msg = '加油！把概念再讀一次，你一定可以更好。';
+  else                         msg = '別灰心～回到上面的概念再學一次，再挑戰！';
+  document.getElementById('finalMsg').textContent = msg;
+  card.scrollIntoView({behavior: 'smooth', block: 'center'});
+}
+
+function resetQuiz() {
+  score = 0;
+  answeredCount = 0;
+  document.getElementById('finalCard').style.display = 'none';
+  buildQuiz();
+}
+
+buildQuiz();
+</script>
+
+<script data-pplx-inline-edit>
+(function () {
+  if (window === window.top) return;
+
+  const allowedParentOrigins = ["https://www.perplexity.ai","https://perplexity.ai","https://testing.perplexity.ai","https://staging.perplexity.ai","https://*.preview.i.perplexity.ai","http://localhost:3000","http://127.0.0.1:3000","http://localhost:5173","http://127.0.0.1:5173"];
+  const MAX_FONT_BYTES = 500 * 1024;
+  const MAX_TOTAL_FONT_BYTES = 2 * 1024 * 1024;
+  let scrollForwarding = false;
+  let scrollRaf = 0;
+  let trustedTopOrigin = null;
+
+  // Allow entries like "https://*.preview.i.perplexity.ai" — the wildcard
+  // matches a single DNS label (no dots), so "https://*.foo" cannot stretch
+  // across multiple labels.
+  function matchesAllowedOrigin(origin) {
+    if (!origin) return false;
+    for (const entry of allowedParentOrigins) {
+      if (!entry.includes("*")) {
+        if (entry === origin) return true;
+        continue;
+      }
+      const pattern = new RegExp(
+        "^" +
+          entry.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, "[^.]+") +
+          "$",
+      );
+      if (pattern.test(origin)) return true;
+    }
+    return false;
+  }
+
+  // Trust decision: when the sender is same-origin-visible (event.origin is a
+  // real origin like https://www.perplexity.ai) we trust event.origin directly.
+  // When event.origin is "null" (opaque broker srcdoc), we fall back to the
+  // broker's stamped `parentOrigin` to identify the top window. The fallback
+  // is claim-only — we rely on the browser's native `targetOrigin` enforcement
+  // on the response path (see postToTrustedTop) to ensure replies can't be
+  // delivered to anyone but the actual top window of that claimed origin.
+  function getTrustedParentOrigin(event) {
+    const forwardedParentOrigin =
+      typeof event.data.parentOrigin === "string" ? event.data.parentOrigin : null;
+    const parentOrigin = event.origin === "null" ? forwardedParentOrigin : event.origin;
+    return matchesAllowedOrigin(parentOrigin) ? parentOrigin : null;
+  }
+
+  // All responses go to window.top with targetOrigin = the allowlisted origin.
+  // An attacker that iframes us inside their own null-origin broker can claim
+  // any parentOrigin they like, but the browser will drop the reply whenever
+  // the real top's origin doesn't match — so the screenshot never leaves.
+  function postToTrustedTop(message) {
+    if (!trustedTopOrigin) return;
+    try {
+      window.top.postMessage(message, trustedTopOrigin);
+    } catch (_error) {}
+  }
+
+  function inlineAll(original, clone) {
+    if (original.nodeType !== 1 || clone.nodeType !== 1) return;
+
+    try {
+      const computedStyle = getComputedStyle(original);
+      // cssText on a computed style is the serialized declaration in modern
+      // Chromium/Safari — a single read beats enumerating ~400 longhand
+      // properties. Firefox returns "" here, so we fall back on empty.
+      const serialized = computedStyle.cssText;
+      if (serialized) {
+        clone.style.cssText = serialized;
+      } else {
+        const parts = new Array(computedStyle.length);
+        for (let index = 0; index < computedStyle.length; index += 1) {
+          const property = computedStyle[index];
+          parts[index] = `${property}:${computedStyle.getPropertyValue(property)};`;
+        }
+        clone.style.cssText = parts.join("");
+      }
+    } catch (_error) {}
+
+    const originalChildren = original.children;
+    const clonedChildren = clone.children;
+    for (
+      let index = 0;
+      index < originalChildren.length && index < clonedChildren.length;
+      index += 1
+    ) {
+      inlineAll(originalChildren[index], clonedChildren[index]);
+    }
+  }
+
+  function extractFontUrl(srcValue) {
+    const matches = [
+      ...srcValue.matchAll(
+        /url\(["']?([^"')]+)["']?\)(?:\s*format\(["']?([^"')]+)["']?\))?/gi,
+      ),
+    ];
+    if (matches.length === 0) return null;
+    const woff2 = matches.find((m) => m[2] && m[2].toLowerCase().includes("woff2"));
+    if (woff2) return woff2[1];
+    const woff = matches.find((m) => m[2] && m[2].toLowerCase().includes("woff"));
+    if (woff) return woff[1];
+    return matches[0][1];
+  }
+
+  // Cache resolved font URL -> data URI across captures. Fonts on a page
+  // essentially never change, and a batch run emits multiple captures back to
+  // back — without this we'd refetch + re-base64 every time.
+  const fontDataUriCache = new Map();
+  const SRC_DECLARATION_RE = /src\s*:\s*[^;}]+/i;
+
+  async function fetchAsDataUri(url) {
+    if (fontDataUriCache.has(url)) return fontDataUriCache.get(url);
+    let dataUri = null;
+    try {
+      const response = await fetch(url, { mode: "cors", credentials: "omit" });
+      if (response.ok) {
+        const blob = await response.blob();
+        if (blob.size <= MAX_FONT_BYTES) {
+          dataUri = await new Promise((resolve) => {
+            const reader = new FileReader();
+            reader.onloadend = () =>
+              resolve(typeof reader.result === "string" ? reader.result : null);
+            reader.onerror = () => resolve(null);
+            reader.readAsDataURL(blob);
+          });
+        }
+      }
+    } catch (_error) {
+      dataUri = null;
+    }
+    fontDataUriCache.set(url, dataUri);
+    return dataUri;
+  }
+
+  function collectFontFaceRuleTexts() {
+    const rules = [];
+    for (const sheet of document.styleSheets) {
+      let cssRules;
+      try {
+        cssRules = sheet.cssRules;
+      } catch (_error) {
+        continue;
+      }
+      if (!cssRules) continue;
+      for (const rule of cssRules) {
+        const cssText = rule.cssText || "";
+        if (cssText.startsWith("@font-face")) rules.push(cssText);
+      }
+    }
+    return rules;
+  }
+
+  async function buildInlinedFontCss() {
+    const ruleTexts = collectFontFaceRuleTexts();
+    if (ruleTexts.length === 0) return null;
+
+    const resolved = ruleTexts.map((cssText) => {
+      if (!SRC_DECLARATION_RE.test(cssText)) return null;
+      const srcMatch = cssText.match(/src\s*:\s*([^;}]+)[;}]/i);
+      if (!srcMatch) return null;
+      const url = extractFontUrl(srcMatch[1]);
+      if (!url) return null;
+      try {
+        return { cssText, url: new URL(url, document.baseURI).href };
+      } catch (_error) {
+        return null;
+      }
+    });
+
+    const dataUris = await Promise.all(
+      resolved.map((entry) => (entry ? fetchAsDataUri(entry.url) : Promise.resolve(null))),
+    );
+
+    const inlined = [];
+    let totalBytes = 0;
+    for (let index = 0; index < resolved.length; index += 1) {
+      const entry = resolved[index];
+      const dataUri = dataUris[index];
+      if (!entry || !dataUri) continue;
+      const approxBytes = dataUri.length * 0.75;
+      if (totalBytes + approxBytes > MAX_TOTAL_FONT_BYTES) break;
+      totalBytes += approxBytes;
+      inlined.push(entry.cssText.replace(SRC_DECLARATION_RE, `src: url("${dataUri}")`));
+    }
+    return inlined.length > 0 ? inlined.join("\n") : null;
+  }
+
+  function stripExternal(clone) {
+    const images = clone.querySelectorAll("img");
+    for (let index = 0; index < images.length; index += 1) {
+      const src = images[index].getAttribute("src");
+      if (src && !src.startsWith("data:")) images[index].removeAttribute("src");
+    }
+
+    const elements = clone.querySelectorAll("*");
+    for (let index = 0; index < elements.length; index += 1) {
+      const style = elements[index].style.cssText;
+      if (style && style.includes("url(")) {
+        elements[index].style.cssText = style.replace(
+          /url\(["']?(?!data:)[^)"']*["']?\)/gi,
+          "none",
+        );
+      }
+    }
+  }
+
+  function emitScroll() {
+    scrollRaf = 0;
+    if (!scrollForwarding) return;
+    postToTrustedTop({
+      type: "INLINE_EDIT_SCROLL",
+      scrollX: window.scrollX,
+      scrollY: window.scrollY,
+    });
+  }
+
+  window.addEventListener(
+    "scroll",
+    function () {
+      if (!scrollForwarding || scrollRaf) return;
+      scrollRaf = requestAnimationFrame(emitScroll);
+    },
+    { passive: true, capture: true },
+  );
+
+  async function handleCaptureRequest(event) {
+    const requestId = event.data.requestId;
+    const scrollX = window.scrollX;
+    const scrollY = window.scrollY;
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+
+    function postResult(dataUrl) {
+      postToTrustedTop({
+        type: "INLINE_EDIT_SCREENSHOT_RESULT",
+        requestId,
+        dataUrl,
+        scrollX,
+        scrollY,
+      });
+    }
+
+    try {
+      // Wait for any pending web fonts to resolve so both inline metrics and
+      // the @font-face inlining below see the same loaded faces.
+      if (document.fonts && document.fonts.ready) {
+        try {
+          await document.fonts.ready;
+        } catch (_error) {}
+      }
+
+      const clone = document.documentElement.cloneNode(true);
+      inlineAll(document.documentElement, clone);
+
+      const removedNodes = clone.querySelectorAll("script,link[rel=\"stylesheet\"],style");
+      for (let index = 0; index < removedNodes.length; index += 1) {
+        removedNodes[index].remove();
+      }
+
+      stripExternal(clone);
+
+      // Re-embed web fonts as data-URI @font-face rules so the SVG rasterizer
+      // can resolve them — external font URLs aren't fetched during
+      // foreignObject rendering, which would otherwise force a fallback face
+      // and change text metrics.
+      const inlinedFontCss = await buildInlinedFontCss();
+      if (inlinedFontCss) {
+        const styleEl = document.createElement("style");
+        styleEl.textContent = inlinedFontCss;
+        const head = clone.querySelector("head");
+        if (head) head.appendChild(styleEl);
+        else clone.insertBefore(styleEl, clone.firstChild);
+      }
+
+      const html = new XMLSerializer().serializeToString(clone);
+      const svg =
+        `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">` +
+        '<foreignObject width="100%" height="100%">' +
+        `<div xmlns="http://www.w3.org/1999/xhtml" style="width:${width}px;height:${height}px;overflow:hidden">` +
+        `<div style="transform:translate(-${scrollX}px,-${scrollY}px);transform-origin:top left">` +
+        html +
+        "</div></div></foreignObject></svg>";
+      const svgUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+      const image = new Image();
+      image.onload = function () {
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        canvas.getContext("2d").drawImage(image, 0, 0);
+        postResult(canvas.toDataURL("image/png"));
+      };
+      image.onerror = function () {
+        postResult(null);
+      };
+      image.src = svgUrl;
+    } catch (_error) {
+      postResult(null);
+    }
+  }
+
+  window.addEventListener("message", function (event) {
+    if (!event.data) return;
+    // Only accept messages from the direct parent frame. Blocks sibling /
+    // unrelated-window postMessage senders that could otherwise reach us.
+    if (event.source !== window.parent) return;
+
+    const trustedParentOrigin = getTrustedParentOrigin(event);
+    if (!trustedParentOrigin) return;
+    trustedTopOrigin = trustedParentOrigin;
+
+    if (event.data.type === "INLINE_EDIT_SCROLL_START") {
+      scrollForwarding = true;
+      emitScroll();
+      return;
+    }
+
+    if (event.data.type === "INLINE_EDIT_SCROLL_STOP") {
+      scrollForwarding = false;
+      if (scrollRaf) cancelAnimationFrame(scrollRaf);
+      scrollRaf = 0;
+      return;
+    }
+
+    if (event.data.type !== "INLINE_EDIT_CAPTURE_REQUEST") return;
+
+    handleCaptureRequest(event);
+  });
+})();
+
+
+</script></body>
+</html>
